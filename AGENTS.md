@@ -17,3 +17,10 @@
 - Ne JAMAIS calculer un tirage RNG ou valider une rareté côté client : tout tirage s'exécute côté serveur.
 - Ne jamais modifier un dossier `Skies/<NomSky>` ou un script sur lequel l'autre développeur travaille sans confirmation.
 - Conserver les sources de textures générées (skyboxes, nuages, particules) dans `/vfx/` et les fichiers Blender dans `/blender/`.
+
+## Ajout d'un nouveau Sky (Checklist obligatoire)
+`ReplicatedStorage/Shared/SkiesConfig` est la **source de vérité unique** pour les tirages RNG, l'Index des Skies, le bandeau de titre et le panneau Admin. À chaque création d'un nouveau Sky :
+1. **Créer le dossier d'assets** `ReplicatedStorage/Skies/<Id>` avec ses réglages (`Sky`, `Atmosphere`, `Clouds`, post-processing, attributs `Lighting_*` et `Rarete`, module `Celeste` optionnel et sous-dossier `PlayerAura` discret).
+2. **Enregistrer le Sky dans `ReplicatedStorage/Shared/SkiesConfig`** (`Id`, `DisplayName`, `RarityLabel`, `Chance` au format `1 in X`, `AccentColor`, `Description`, `AssetFolderName`, `TitleStyle`).
+   - Cette seule entrée rend **automatiquement** le Sky droppable côté serveur (`RNGServer`), visible dans le **Sky Index** (`???` tant que non découvert, prévisualisable une fois débloqué), testable dans le **panneau Admin**, et stylisé dans **`SkyTitleBanner`**.
+3. **Tester en Playtest** via le panneau `[ADMIN]` (`Force Next Roll (1x)` + `Sky Index` preview) pour vérifier le drop, le rendu du ciel, la petite aura et le bandeau de titre.
