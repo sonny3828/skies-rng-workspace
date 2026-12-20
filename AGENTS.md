@@ -4,6 +4,7 @@
 - L'élément principal du jeu est le tirage et la collection de **Skies** (ciels et ambiances célestes : `Sky`, `Atmosphere`, `Clouds`, réglages `Lighting`, effets post-processing, astres/meshes célestes et VFX d'ambiance dans le ciel).
 - **Petite aura joueur uniquement :** chaque Sky peut ajouter une **petite aura discrète** autour du joueur en accord avec le ciel équipé (légères particules, faible lueur ou petit effet subtil), mais **jamais** une aura géante ou envahissante style *Sol's RNG*. Le focus visuel reste toujours le ciel.
 - Pour toute création d'UI, de bouton, d'icône ou d'image, appliquer systématiquement le skill `skies-art-direction` (esthétique dark fantasy sobre faite main, zéro look généré par IA).
+- Pour toute construction ou modification de map dans Roblox Studio, appliquer systématiquement le skill `roblox-map-building` (échelle, hiérarchie `Workspace/Map`, compatibilité `Lighting`/Skies).
 
 ## Architecture Roblox Studio
 - `ReplicatedStorage/Skies/<NomSky>` : dossier isolé par Sky contenant :
