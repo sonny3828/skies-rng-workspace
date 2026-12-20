@@ -25,3 +25,9 @@
 2. **Enregistrer le Sky dans `ReplicatedStorage/Shared/SkiesConfig`** (`Id`, `DisplayName`, `RarityLabel`, `Chance` au format `1 in X`, `AccentColor`, `Description`, `AssetFolderName`, `TitleStyle`).
    - Cette seule entrée rend **automatiquement** le Sky droppable côté serveur (`RNGServer`), visible dans le **Sky Index** (`???` tant que non découvert, prévisualisable une fois débloqué), testable dans le **panneau Admin**, et stylisé dans **`SkyTitleBanner`**.
 3. **Tester en Playtest** via le panneau `[ADMIN]` (`Force Next Roll (1x)` + `Sky Index` preview) pour vérifier le drop, le rendu du ciel, la petite aura et le bandeau de titre.
+
+## Économie de tokens (Entrée + MCP)
+- Appliquer le skill `caveman` par défaut sur toutes les tâches de code/debug (repasser en mode normal uniquement si demandé).
+- Chercher d'abord le symbole ou mot-clé (`grep`) avant d'ouvrir un script, et ne lire que les lignes utiles.
+- Faire des éditions ciblées (diff/patch) sans réécrire un script complet ni le réafficher dans le chat.
+- MCP Roblox / Blender : ne jamais lister récursivement tout `Workspace`, `ReplicatedStorage` ou `StarterGui` (cibler le chemin exact), et se limiter à 1 seul `screen_capture` final par tâche.
