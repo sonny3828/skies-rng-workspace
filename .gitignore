@@ -1,0 +1,22 @@
+# Session / cookies Tripo Web Pro (ne jamais commiter)
+tools/tripo_auto/chrome_profile/
+
+# Variables d'environnement & secrets
+.env
+.env.*
+
+# Python / environnements virtuels
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Fichiers 3D lourds (sources brutes & scènes Blender)
+blender/imports/
+blender/**/*.blend
+*.blend1
+*.blend2
+
+# Fichiers système
+.DS_Store
+Thumbs.db

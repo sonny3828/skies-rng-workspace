@@ -10,7 +10,8 @@ description: Modélise, adapte fidèlement depuis une image de référence, opti
 - **Poly Pizza** : recherche et import de **base meshes** propres (têtes, bustes, corps, créatures, accessoires) à modifier/resculpter plutôt que de partir de zéro sur de l'organique complexe.
 - **Poly Haven** : matériaux et textures PBR propres (pierre, métal, peau, tissu, bois).
 - **Import local (`blender/imports/`)** : si l'utilisateur dépose un `.glb`/`.fbx` externe, l'importer puis le nettoyer/déformer/optimiser dans Blender.
-- **INTERDIT :** ne jamais tenter d'appeler Hyper3D Rodin, Hunyuan 3D, Tripo, Meshy ou Sketchfab (non configurés).
+- **INTERDIT :** ne jamais appeler l'outil MCP Tripo (API vide), Hyper3D Rodin, Hunyuan 3D, Meshy ou Sketchfab. Tripo Web Pro est autorisé **uniquement** sur demande explicite « utilise Tripo » via le script local `tools/tripo_auto/tripo_web_gen.py` (`--prompt` en Texte → 3D, ou `--image <chemin(s)>` en Image → 3D / Multi-View depuis `blender/references/`, 1 essai max, zéro retry ; nettoyage via `tools/tripo_auto/clean_for_roblox.py`, variable d'env optionnelle `BLENDER_PATH`). Si une image est collée uniquement dans le chat sans chemin local, demander immédiatement à l'utilisateur de la sauvegarder dans `blender/references/` sans jamais basculer en Texte → 3D à la place.
+- **Prérequis locaux Tripo Web (par poste) :** `tools/tripo_auto/tripo_web_gen.py` nécessite une installation locale de Playwright (`python -m playwright install chromium`) et sa propre connexion `--login` (le dossier `tools/tripo_auto/chrome_profile/` n'est pas partagé sur Git). Sans ça, se contenter de `tools/tripo_auto/clean_for_roblox.py`, des exports déjà présents dans `blender/exports/tripo_ready/` ou de `bpy`.
 - **Prototypes rapides uniquement :** `generate_mesh` ou `generate_procedural_model` du MCP `Roblox_Studio`.
 
 ---
@@ -49,10 +50,13 @@ Analyser l'image et verrouiller par écrit :
 ---
 
 ## 3. Règles techniques obligatoires dans Blender
-1. **Budget triangles :**
+1. **Budget triangles (plafond Roblox ~20 000 tris par MeshPart) :**
    - **Mesh VFX / accessoire léger :** `100` à `800` triangles.
-   - **Buste / monstre / personnage détaillé :** `3 000` à `8 000` triangles par MeshPart (via `Decimate` propre en préservant les courbes du visage).
-   - **Maximum absolu :** `10 000` triangles par MeshPart (limite Roblox).
+   - **Petit prop / décor :** `1 500` à `4 000` triangles (`--max-tris 4000`).
+   - **Accessoire avatar UGC rigide :** `4 000` triangles max.
+   - **Asset hero (enclume, arme, relique) :** `8 000` à `12 000` triangles (`--max-tris 12000`).
+   - **Créature / dragon / boss :** `12 000` à `18 000` triangles (`--max-tris 18000`, et `<= 18 000` par MeshPart si multi-parties avec `--keep-parts`).
+   - **Sécurité anti-écrasement :** si la réduction nécessaire dépasse `70 %` (ex. mesh Tripo brut 500k–5M tris), ne pas faire de `Decimate` direct — prévenir l'utilisateur ou passer par un workflow High-Poly → Low-Poly + bake `DIFFUSE` (Color) et `NORMAL` tangente `1024×1024`.
 2. **Origine et transformations :** centrer l'origine sur le point d'attache (base du cou pour un buste, pieds pour un personnage, centre géométrique pour un VFX), orienter la face vers `-Z`, puis appliquer rotation et échelle (`transform_apply(location=False, rotation=True, scale=True)`).
 3. **Normales :** recalculer les normales vers l'extérieur (`recalculate_outside`). Préciser quand activer `DoubleSided = true` dans Studio pour les rubans et cônes ouverts.
 4. **UV et textures :**
